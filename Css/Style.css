@@ -1,0 +1,441 @@
+/* Reset margins and paddings for all elements and make sizing predictable */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+/* Basic page styling: black background, soft white text, modern font */
+body {
+  font-family: 'Roboto', sans-serif;
+  line-height: 1.5;
+  color: #f5f5f5;
+  background-color: #000000;
+}
+/*HEADER & NAVIGATION*/
+/* Sticky header at top of page with a gold border accent */
+.site-header {
+  background-color: #111111;
+  border-bottom: 1px solid #d4af37;
+  padding: 0 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000; /* Keeps it on top of everything else */
+}
+/* Container for logo and links */
+.navbar {
+  display: flex;
+  justify-content: space-between; /* Logo left, links right */
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  height: 60px;
+}
+/* Logo styling with custom font and gold color */
+.logo {
+  font-family: 'MyLocalFont', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #d4af37;
+}
+/* Navigation links styled horizontally */
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+}
+/* Default state of links */
+.nav-links li a {
+  color: #f5f5f5;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  opacity: 0.85;
+  transition: color 0.3s;
+  cursor: pointer;
+}
+/* Hover and focus give gold color and visible focus ring for accessibility */
+.nav-links li a:hover,
+.nav-links li a:focus-visible {
+  color: #d4af37;
+  outline: 2px solid #d4af37;
+  outline-offset: 3px;
+}
+/* INTRO SECTION - big hero area at the top */
+.intro {
+  display: flex; /* Centers content horizontally */
+  justify-content: center;
+  align-items: center; /* Centers content vertically */
+  padding: 80px 20px; /* Space around the content */
+  min-height: 94vh;
+  background: url('../images/background.jpg') no-repeat center center / cover; /* Background image */
+  position: relative; 
+  color: #fff; /* White text */
+}
+
+/* Dark overlay to improve text visibility */
+.intro::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6); /* Semi-transparent black */
+  z-index: 1; 
+}
+
+/* Text inside the intro */
+.intro-text {
+  position: relative; /* Puts text above overlay */
+  z-index: 2;
+  background: transparent; 
+  border: none; /* No border */
+  padding: 40px 30px; /* Inner spacing */
+  border-radius: 15px; 
+  text-align: center; /* Center text alignment */
+  max-width: 700px; /* Limit width */
+  color: #fff;
+}
+
+/* Intro heading - gold border around it */
+.intro-text h2 {
+  display: inline-block; /* Only as wide as text */
+  padding: 10px 20px;
+  border: 2px solid #FFD700; /* Gold border */
+  border-radius: 8px;
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  color: #FFD700; /* Gold text */
+  transition: box-shadow 0.4s ease, transform 0.3s ease; /* Smooth hover effects */
+}
+
+/* Glow effect when hovering over heading */
+.intro-text h2:hover {
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.8), 
+              0 0 40px rgba(255, 215, 0, 0.5);
+  transform: scale(1.05); /* Slight zoom */
+}
+
+/* Intro description text */
+.intro-text p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: #e0e0e0; /* Light gray text */
+}
+
+/* SKILLS SECTION */
+.skills {
+  padding: 4rem 2rem; /* Space inside section */
+  background: #111111; /* Dark background */
+  text-align: center; /* Center everything */
+}
+
+/* Section title */
+.skills h2 {
+  font-family: 'MyLocalFont', sans-serif;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  color: #d4af37; /* Gold text */
+}
+
+/* Skill list - flexbox layout */
+.skills ul {
+  list-style: none; /* Remove bullet points */
+  display: flex;
+  flex-wrap: wrap; /* Wrap on smaller screens */
+  justify-content: center; /* Center all items */
+  gap: 1.5rem; /* Space between items */
+  font-size: 1rem;
+}
+
+/* Each skill box */
+.skills ul li {
+  background: #1c1c1c;
+  padding: 0.75rem 1.5rem;
+  border-radius: 20px; /* Rounded corners */
+  box-shadow: 0 2px 8px rgba(212, 175, 55, 0.2); /* Soft shadow */
+  color: #d4af37; /* Gold text */
+  border: 1px solid #d4af37; /* Gold border */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover effect for skill boxes */
+.skills ul li:hover {
+  transform: scale(1.1); /* Slight zoom */
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.8),
+              0 0 40px rgba(212, 175, 55, 0.5); /* Gold glow */
+}
+
+/* PROJECTS SECTION */
+.projects {
+  text-align: center; /* Center everything */
+}
+
+/* Heading in projects section */
+.projects h2 {
+  color: #d4af37; /* Gold text */
+  padding: 0.5rem 1.5rem;
+  display: inline-block;
+  border-radius: 6px; /* Slightly rounded */
+  margin: 0 auto 2rem auto; /* Center horizontally */
+  font-weight: 700;
+  font-size: 2.5rem;
+  border: 2px solid #d4af37; /* Gold border */
+  text-align: center;
+}
+
+/* Projects arranged in grid layout */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); 
+  gap: 2rem; /* Space between items */
+  max-width: 900px; /* Max width for layout */
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Single project card */
+.project {
+  display: flex;
+  flex-direction: column; /* Stack content vertically */
+  background: #1a1a1a;
+  border-radius: 12px;
+  padding: 1.5rem;
+  border: 1px solid rgba(212, 175, 55, 0.3); 
+  transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+  align-items: center; /* Center content */
+  gap: 1rem;
+  text-align: center;
+}
+
+/* Project image */
+.project img {
+  width: 100%;
+  max-width: 400px;
+  height: 250px;
+  object-fit: cover; 
+  border-radius: 8px; /* Rounded edges */
+  border: 2px solid #d4af37; /* Gold border */
+  transition: transform 0.4s ease, box-shadow 0.4s ease; /* Hover animation */
+}
+
+/* Project title */
+.project h3 {
+  color: #d4af37; /* Gold text */
+  font-size: 1.75rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Project description text */
+.project p {
+  color: #f5f5f5; /* White text */
+  font-size: 1rem;
+  line-height: 1.4;
+}
+/* Hover effect on whole card */
+.project:hover,
+.project:focus-within {
+  transform: translateY(-5px) scale(1.02); 
+  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.25); /* Adds a soft golden shadow */
+  border-color: #d4af37; /* Changes border to gold */
+}
+
+/* Hover effect on image inside the card */
+.project:hover img,
+.project:focus-within img {
+  transform: scale(1.05); /* Zooms image slightly */
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.8),
+              0 0 40px rgba(212, 175, 55, 0.5); /* Golden glow */
+}
+
+/* Featured project spans across both columns (for desktop) */
+.project.featured {
+  grid-column: span 2; 
+  background: linear-gradient(145deg, #1c1c1c, #111); 
+  padding: 2.5rem; /* Larger padding than normal projects */
+  border: 2px solid #d4af37; /* Gold border */
+  box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4); /* Stronger shadow */
+  transform: scale(1.02); /* Slightly larger */
+}
+
+/* Featured project image tweaks */
+.project.featured img {
+  max-height: 300px; /* Prevents very tall images */
+  object-fit: cover; 
+}
+
+/* Responsive grid for smaller screens */
+@media (max-width: 768px) {
+  .project-grid {
+    grid-template-columns: 1fr; /* Switch to single column */
+  }
+  .project.featured {
+    grid-column: span 1; 
+  }
+}
+
+/* Highlighted tags in project description  */
+.project p strong {
+  display: inline-block; 
+  background: rgba(212, 175, 55, 0.15); /* Light golden background */
+  color: #d4af37; /* Gold text */
+  padding: 0.25rem 0.5rem; /* Small padding */
+  border: 1px solid #d4af37; /* Gold border */
+  border-radius: 6px; /* Rounded edges */
+  font-size: 0.9rem; /* Slightly smaller text */
+  margin-top: 0.5rem; 
+}
+
+/* ABOUT SECTION - shows profile and text side by side */
+.about {
+  display: flex; /* Places image and text side by side */
+  align-items: center;
+  justify-content: center;
+  gap: 2rem; /* Space between image and text */
+  padding: 4rem 2rem; /* Space inside section */
+  background: #111111; /* Dark background */
+  color: #ffffff; /* White text */
+  flex-wrap: wrap; 
+}
+
+/* Circular profile image */
+.about .profile-pic {
+  width: 250px;
+  height: 250px;
+  border-radius: 50%; /* Makes it circular */
+  object-fit: cover; /* Maintains aspect ratio */
+  border: 3px solid #d4af37; /* Gold border */
+  box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3); /* Soft glow shadow */
+  transition: transform 0.4s ease, box-shadow 0.4s ease; /* Smooth hover effect */
+}
+
+/* Glow effect when hovering over profile picture */
+.about .profile-pic:hover {
+  transform: scale(1.05); /* Slight zoom */
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.7),
+              0 0 50px rgba(212, 175, 55, 0.5); /* Golden glow */
+}
+
+/* Text area next to profile picture */
+.about-text {
+  max-width: 600px; /* Limits width */
+  line-height: 1.8; /* Better readability */
+}
+
+/* Heading in About section */
+.about-text h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+  color: #d4af37; /* Gold heading */
+}
+
+/* Paragraph in About section */
+.about-text p {
+  font-size: 1.1rem;
+  color: #e0e0e0; /* Light gray text */
+  margin-bottom: 1.2rem;
+}
+
+/* Highlighted words in text */
+.about-text strong {
+  color: #ffd700; /* Bright gold */
+}
+
+/* Stack layout for smaller screens */
+@media (max-width: 768px) {
+  .about {
+    flex-direction: column; /* Stacks image and text */
+    text-align: center; /* Center align text */
+  }
+  .about-text {
+    max-width: 100%; /* Use full width on mobile */
+  }
+}
+
+/* CONTACT SECTION */
+.contact {
+  padding: 4rem 2rem; /* Space inside section */
+  background: #111111; /* Dark background */
+  text-align: center; /* Center align heading and form */
+}
+
+/* Contact section heading */
+.contact h2 {
+  font-family: 'MyLocalFont', sans-serif; /* Custom font */
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  color: #d4af37; /* Gold heading */
+}
+
+/* Contact form layout */
+form {
+  display: flex;               
+  flex-direction: column;/* Aligns vertically */
+  max-width: 500px; /* Limits form width to 500px for better readability */
+  margin: 0 auto 2rem; /* Centers form horizontally and adds space below */
+  gap: 1rem;              
+}
+form label {
+  text-align: left; /* Aligns label text to the left */
+  font-weight: 500;            
+  color: #f5f5f5;           
+}
+form input,
+form textarea {
+  padding: 0.75rem;/* Adds inner spacing for better text readability */
+  border: 1px solid #d4af37; /* Gold border */
+  background: #000;/* Black background  */
+  color: #f5f5f5;
+  border-radius: 8px;/* Rounded corners for modern look */
+  font-size: 1rem;
+}
+
+/* Send button */
+form button {
+  padding: 0.75rem;/* Adds inner spacing to make button larger and clickable */
+  background: #d4af37;   
+  border: none;/* Removes default button border */
+  border-radius: 8px;           
+  color: #000;/* Black text for contrast against gold */
+  font-size: 1rem;/* Standard readable size */
+  font-weight: 600;             
+  cursor: pointer;/* Changes cursor to pointer to indicate it's clickable */
+  transition: background 0.3s; 
+}
+
+/* Button hover effect - makes the button slightly darker when hovered or focused */
+form button:hover,
+form button:focus {
+  background: #c5a22f;   /* Darker shade of gold to indicate interaction */
+  outline: none;         
+}
+
+/* Email link styling inside contact section */
+.contact p a {
+  color: #d4af37;        /* Gold color */
+  text-decoration: none; 
+  transition: color 0.3s;/* Smooth color change on hover or focus */
+}
+
+/* When user hovers or focuses the link, make it feel interactive */
+.contact p a:hover,
+.contact p a:focus {
+  text-decoration: underline; /* Adds underline to highlight link on interaction */
+  color: #c5a22f;          
+  outline: none; 
+}
+
+/* Footer styling - matches the dark theme with gold text */
+.footer {
+  background-color: #000000; /* Black background to blend with page */
+  color: #d4af37;
+  padding: 2rem 1rem;        
+  text-align: center;/* Centers the text inside footer */
+}
+
+/* Responsive tweaks for smaller screens */
+@media (max-width: 768px) {
+  
+  .skills ul {
+    flex-direction: column;  /* Makes skills easier to read on narrow screens */
+  }
+}
+
+
